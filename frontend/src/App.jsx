@@ -1,15 +1,16 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Menu from './components/Menu';
-import PiedDePage from './components/PiedDePage';
-import EnConstruction from './pages/EnConstruction';
-import Introuvable from './pages/Introuvable';
-import TableauDeBord from './pages/admin/TableaudeBord';
+
 // ===== IMPORTS : chacun ajoute les imports de SES pages sous son nom =====
 // Rôle 2 — Oremus
 // Rôle 3 — Eckson
 // Rôle 4 — Jean-Pierre
 // Rôle 5 — Mia
 // Rôle 6 — Casimir
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Menu from './components/Menu';
+import PiedDePage from './components/PiedDePage';
+import EnConstruction from './pages/EnConstruction';
+import Introuvable from './pages/Introuvable';
+import TableauDeBord from './pages/admin/TableauDeBord';
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache
 
