@@ -10,6 +10,8 @@ import Introuvable from './pages/Introuvable';
 import MonProfil from './pages/MonProfil';
 import AdminProfils from './pages/admin/AdminProfils';
 // Rôle 4 — Jean-Pierre
+import Recherche from './pages/recherche/Recherche';
+import ProfilDetail from './pages/recherche/ProfilDetail';
 // Rôle 5 — Mia
 import Accueil from './pages/Accueil';
 import AnnuaireCategorie from './pages/AnnuaireCategorie';
@@ -32,7 +34,8 @@ export default function App() {
           <Route path="/admin/profils" element={<AdminProfils />} />
 
           {/* ===== RÔLE 4 — Jean-Pierre : /recherche, /profils/:id ===== */}
-          <Route path="/recherche" element={<EnConstruction titre="Recherche" />} />
+         <Route path="/recherche" element={<Recherche />} />
+         <Route path="/profils/:id" element={<ProfilDetail />} />
 
           {/* ===== RÔLE 5 — Mia : /, /annuaire, /admin/categories ===== */}
           <Route path="/" element={<Accueil />
