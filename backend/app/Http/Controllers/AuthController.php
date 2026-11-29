@@ -49,4 +49,13 @@ class AuthController extends Controller
             'user' => $user,
         ]);
     }
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+        return response()->json(['message' => 'Déconnexion réussie']);
+    }
+    public function me(Request $request)
+    {
+        return response()->json($request->user());
+    }
 }
