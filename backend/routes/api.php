@@ -115,3 +115,8 @@ Route::delete('/mon-compte', [MonCompteController::class, 'destroy'])
     ->middleware('auth:sanctum');
 
 // ==================== FIN RÔLE 8 ====================
+// ===== RÔLE 9 — Arthur : exports et données =====
+Route::get('/admin/export/excel', [\App\Http\Controllers\ExportController::class, 'excel'])->middleware(['auth:sanctum', 'admin']);
+Route::get('/admin/export/pdf', [\App\Http\Controllers\ExportController::class, 'pdf'])->middleware(['auth:sanctum', 'admin']);
+Route::get('/mon-compte/donnees', [\App\Http\Controllers\ExportController::class, 'mesDonnees'])->middleware('auth:sanctum');
+// ===== FIN RÔLE 9 =====
