@@ -38,7 +38,7 @@ export default function App() {
 
           {/* ===== RÔLE 5 — Mia : /, /annuaire, /admin/categories ===== */}
           <Route path="/" element={<Accueil />} />
-          <Route path="/annuaire" element={<EnConstruction titre="Annuaire" />} />
+          <Route path="/annuaire" element={<Accueil />} />
           <Route path="/categories/:id" element={<AnnuaireCategorie />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
 
