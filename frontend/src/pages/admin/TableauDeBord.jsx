@@ -7,7 +7,7 @@ import api from '../../api';
 import { statsMock } from './statsMock';
 
 // true = fausses données ; false = vraie API Laravel
-const USE_MOCK = true;
+const USE_MOCK = false;
 
 // Charte graphique du groupe
 const C = {
@@ -21,7 +21,9 @@ const C = {
   contour: '#E4DED1',
 };
 const VERT_PALE = '#7FB8A4';
-const COULEURS_NIVEAU = [C.vert, C.jaune, C.vertFonce, C.gris, VERT_PALE];
+const VERT_MOYEN = '#3E8E73';
+const NIVEAUX_ORDRE = ['CAP', 'BEPC', 'BAC', 'Licence', 'Master', 'Doctorat'];
+const COULEURS_NIVEAU = [C.vert, C.jaune, C.vertFonce, C.gris, VERT_PALE, VERT_MOYEN];
 const STATUTS = {
   valide: { nom: 'Validés', fill: C.vert },
   en_attente: { nom: 'En attente', fill: C.jaune },
@@ -48,6 +50,9 @@ const etiquette = (data) => ({ cx, cy, midAngle, innerRadius, outerRadius, value
     </text>
   );
 };
+
+// Légende lisible : texte toujours foncé
+const legende = (valeur) => <span style={{ color: C.texte }}>{valeur}</span>;
 
 function Bloc({ titre, className = '', children }) {
   return (
@@ -122,10 +127,15 @@ export default function TableauDeBord() {
     value,
     fill: STATUTS[cle]?.fill || C.gris,
   }));
-  const niveauData = stats.par_niveau_etude.map((n, i) => ({
-    ...n,
-    fill: COULEURS_NIVEAU[i % COULEURS_NIVEAU.length],
-  }));
+
+  // Niveaux d'étude triés du plus bas au plus haut
+  const rang = (n) => {
+    const i = NIVEAUX_ORDRE.indexOf(n.niveau_etude);
+    return i === -1 ? 99 : i;
+  };
+  const niveauData = [...stats.par_niveau_etude]
+    .sort((a, b) => rang(a) - rang(b))
+    .map((n, i) => ({ ...n, fill: COULEURS_NIVEAU[i % COULEURS_NIVEAU.length] }));
 
   return (
     <section className="mx-auto max-w-6xl space-y-5 p-4 text-left font-['Source_Sans_3'] text-[#1C2321]">
@@ -153,13 +163,15 @@ export default function TableauDeBord() {
           {stats.par_secteur.length === 0 ? (
             <p className="text-[#5F6B66]">Aucune donnée.</p>
           ) : (
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={stats.par_secteur} accessibilityLayer={false}>
-                <CartesianGrid strokeDasharray="3 3" stroke={C.contour} vertical={false} />
-                <XAxis dataKey="secteur" tick={{ fill: C.gris, fontSize: 12 }} />
-                <YAxis allowDecimals={false} tick={{ fill: C.gris, fontSize: 12 }} />
-                <Bar dataKey="total" name="Profils" fill={C.vert} radius={[6, 6, 0, 0]}>
-                  <LabelList dataKey="total" position="top" fill={C.texte} fontSize={12} />
+            <ResponsiveContainer width="100%" height={Math.max(280, stats.par_secteur.length * 44)}>
+              <BarChart data={stats.par_secteur} layout="vertical"
+                margin={{ left: 10, right: 30 }} accessibilityLayer={false}>
+                <CartesianGrid strokeDasharray="3 3" stroke={C.contour} horizontal={false} />
+                <XAxis type="number" allowDecimals={false} tick={{ fill: C.gris, fontSize: 12 }} />
+                <YAxis type="category" dataKey="secteur" width={150}
+                  tick={{ fill: C.texte, fontSize: 12 }} />
+                <Bar dataKey="total" name="Profils" fill={C.vert} radius={[0, 6, 6, 0]}>
+                  <LabelList dataKey="total" position="right" fill={C.texte} fontSize={12} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -174,7 +186,7 @@ export default function TableauDeBord() {
               <PieChart accessibilityLayer={false}>
                 <Pie data={niveauData} dataKey="total" nameKey="niveau_etude"
                   outerRadius={100} labelLine={false} label={etiquette(niveauData)} />
-                <Legend />
+                <Legend formatter={legende} />
               </PieChart>
             </ResponsiveContainer>
           )}
@@ -185,7 +197,7 @@ export default function TableauDeBord() {
             <PieChart accessibilityLayer={false}>
               <Pie data={statutData} dataKey="value" nameKey="name"
                 outerRadius={100} labelLine={false} label={etiquette(statutData)} />
-              <Legend />
+              <Legend formatter={legende} />
             </PieChart>
           </ResponsiveContainer>
         </Bloc>
