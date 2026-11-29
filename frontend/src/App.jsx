@@ -3,7 +3,7 @@ import Menu from './components/Menu';
 import PiedDePage from './components/PiedDePage';
 import EnConstruction from './pages/EnConstruction';
 import Introuvable from './pages/Introuvable';
-
+import TableauDeBord from './pages/admin/TableaudeBord';
 // ===== IMPORTS : chacun ajoute les imports de SES pages sous son nom =====
 // Rôle 2 — Oremus
 // Rôle 3 — Eckson
@@ -32,7 +32,7 @@ export default function App() {
           <Route path="/annuaire" element={<EnConstruction titre="Annuaire" />} />
 
           {/* ===== RÔLE 6 — Casimir : /admin (tableau de bord) ===== */}
-          <Route path="/admin" element={<EnConstruction titre="Tableau de bord" />} />
+          <Route path="/admin" element={<TableauDeBord />} />
 
           {/* ===== RÔLE 7 — Vernon : /actualites, /admin/annonces, /admin/newsletter ===== */}
           <Route path="/actualites" element={<EnConstruction titre="Actualités" />} />

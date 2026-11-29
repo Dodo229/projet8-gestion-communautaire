@@ -45,7 +45,9 @@ use Illuminate\Support\Facades\Route;
 
 
 // ==================== RÔLE 6 — Casimir : tableau de bord et statistiques ====================
-
+use App\Http\Controllers\StatsController;
+//temporaire pour tester le tableau de bord, à supprimer après
+Route::get('/admin/stats', [StatsController::class, 'index']);
 
 // ==================== FIN RÔLE 6 ====================
 
