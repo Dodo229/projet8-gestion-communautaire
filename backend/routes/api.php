@@ -20,13 +20,34 @@ use Illuminate\Support\Facades\Route;
 
 
 // ==================== RÔLE 2 — Oremus : inscription et connexion ====================
+use App\Http\Controllers\AuthController;
 
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/me', [AuthController::class, 'me']);
+});
 
 // ==================== FIN RÔLE 2 ====================
 
 
 // ==================== RÔLE 3 — Eckson : profils ====================
+use App\Http\Controllers\ProfilController;
 
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/mon-profil', [ProfilController::class, 'showMine']);
+    Route::post('/mon-profil', [ProfilController::class, 'store']);
+    Route::put('/mon-profil', [ProfilController::class, 'update']);
+    Route::post('/mon-profil/documents', [ProfilController::class, 'uploadDocument']);
+
+    // Le contrôleur vérifie aussi le rôle admin (en attendant l'alias 'admin' du Rôle 2)
+    Route::prefix('admin')->group(function () {
+        Route::get('/profils', [ProfilController::class, 'adminIndex']);
+        Route::patch('/profils/{id}/valider', [ProfilController::class, 'valider']);
+        Route::patch('/profils/{id}/rejeter', [ProfilController::class, 'rejeter']);
+    });
+});
 
 // ==================== FIN RÔLE 3 ====================
 
@@ -38,8 +59,13 @@ use Illuminate\Support\Facades\Route;
 
 
 // ==================== RÔLE 5 — Mia : annuaire et catégories ====================
+use App\Http\Controllers\CategorieController;
 
-
+Route::get('/categories', [CategorieController::class, 'index']);
+Route::get('/categories/{categorie}/profils', [CategorieController::class, 'profils']);
+Route::post('/admin/categories', [CategorieController::class, 'store'])->middleware(['auth:sanctum', 'admin']);
+Route::put('/admin/categories/{categorie}', [CategorieController::class, 'update'])->middleware(['auth:sanctum', 'admin']);
+Route::delete('/admin/categories/{categorie}', [CategorieController::class, 'destroy'])->middleware(['auth:sanctum', 'admin']);
 // ==================== FIN RÔLE 5 ====================
 
 
@@ -70,10 +96,22 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\UserAdminController;
 
-// DÉSACTIVÉES en attendant le middleware admin d'Oremus.
-// À réactiver avec ->middleware(['auth:sanctum', 'admin']) :
-// Route::get('/admin/journal', [JournalController::class, 'index']);
-// Route::get('/admin/users', [UserAdminController::class, 'index']);
-// Route::patch('/admin/users/{id}', [UserAdminController::class, 'update']);
+
+Route::get('/admin/journal', [JournalController::class, 'index'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+Route::get('/admin/users', [UserAdminController::class, 'index'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+Route::patch('/admin/users/{id}', [UserAdminController::class, 'update'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+    use App\Http\Controllers\MonCompteController;
+
+Route::get('/mon-compte/donnees', [MonCompteController::class, 'donnees'])
+    ->middleware('auth:sanctum');
+
+Route::delete('/mon-compte', [MonCompteController::class, 'destroy'])
+    ->middleware('auth:sanctum');
 
 // ==================== FIN RÔLE 8 ====================
