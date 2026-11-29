@@ -53,7 +53,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 // ==================== RÔLE 4 — Jean-Pierre : recherche et consultation ====================
+use App\Http\Controllers\RechercheController;
 
+Route::get('/profils', [RechercheController::class, 'index']);
+Route::get('/profils/filtres', [RechercheController::class, 'filtres']);
+Route::get('/profils/{id}', [RechercheController::class, 'show'])->whereNumber('id');
 
 // ==================== FIN RÔLE 4 ====================
 
