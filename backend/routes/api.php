@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -34,7 +33,21 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 // ==================== RÔLE 3 — Eckson : profils ====================
+use App\Http\Controllers\ProfilController;
 
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/mon-profil', [ProfilController::class, 'showMine']);
+    Route::post('/mon-profil', [ProfilController::class, 'store']);
+    Route::put('/mon-profil', [ProfilController::class, 'update']);
+    Route::post('/mon-profil/documents', [ProfilController::class, 'uploadDocument']);
+
+    // Le contrôleur vérifie aussi le rôle admin (en attendant l'alias 'admin' du Rôle 2)
+    Route::prefix('admin')->group(function () {
+        Route::get('/profils', [ProfilController::class, 'adminIndex']);
+        Route::patch('/profils/{id}/valider', [ProfilController::class, 'valider']);
+        Route::patch('/profils/{id}/rejeter', [ProfilController::class, 'rejeter']);
+    });
+});
 
 // ==================== FIN RÔLE 3 ====================
 
@@ -58,12 +71,30 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 // ==================== RÔLE 7 — Vernon : communication ====================
+use App\Http\Controllers\AnnonceController;
+use App\Http\Controllers\NewsletterController;
 
+Route::get('/annonces', [AnnonceController::class, 'index']);
+Route::post('/newsletter', [NewsletterController::class, 'store'])
+    ->middleware('throttle:5,1');
+
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::post('/annonces', [AnnonceController::class, 'store']);
+    Route::put('/annonces/{annonce}', [AnnonceController::class, 'update']);
+    Route::delete('/annonces/{annonce}', [AnnonceController::class, 'destroy']);
+});
 
 // ==================== FIN RÔLE 7 ====================
 
 
 // ==================== RÔLE 8 — Eustache : comptes et protection des données ====================
+use App\Http\Controllers\JournalController;
+use App\Http\Controllers\UserAdminController;
 
+// DÉSACTIVÉES en attendant le middleware admin d'Oremus.
+// À réactiver avec ->middleware(['auth:sanctum', 'admin']) :
+// Route::get('/admin/journal', [JournalController::class, 'index']);
+// Route::get('/admin/users', [UserAdminController::class, 'index']);
+// Route::patch('/admin/users/{id}', [UserAdminController::class, 'update']);
 
 // ==================== FIN RÔLE 8 ====================
