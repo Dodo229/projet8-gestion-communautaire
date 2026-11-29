@@ -1,14 +1,15 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Menu from './components/Menu';
-import PiedDePage from './components/PiedDePage';
-import EnConstruction from './pages/EnConstruction';
-import Introuvable from './pages/Introuvable';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Menu from "./components/Menu";
+import PiedDePage from "./components/PiedDePage";
+import EnConstruction from "./pages/EnConstruction";
+import Introuvable from "./pages/Introuvable";
 
 // ===== IMPORTS : chacun ajoute les imports de SES pages sous son nom =====
 // Rôle 2 — Oremus
+import Connexion from "./pages/Connexion";
 // Rôle 3 — Eckson
-import MonProfil from './pages/MonProfil';
-import AdminProfils from './pages/admin/AdminProfils';
+import MonProfil from "./pages/MonProfil";
+import AdminProfils from "./pages/admin/AdminProfils";
 // Rôle 4 — Jean-Pierre
 // Rôle 5 — Mia
 // Rôle 6 — Casimir
@@ -22,24 +23,36 @@ export default function App() {
       <main>
         <Routes>
           {/* ===== RÔLE 2 — Oremus : /inscription, /connexion, /mot-de-passe-oublie ===== */}
-          <Route path="/connexion" element={<EnConstruction titre="Connexion" />} />
+          <Route path="/connexion" element={<Connexion />} />
 
           {/* ===== RÔLE 3 — Eckson : /mon-profil, /admin/profils ===== */}
           <Route path="/mon-profil" element={<MonProfil />} />
           <Route path="/admin/profils" element={<AdminProfils />} />
 
           {/* ===== RÔLE 4 — Jean-Pierre : /recherche, /profils/:id ===== */}
-          <Route path="/recherche" element={<EnConstruction titre="Recherche" />} />
+          <Route
+            path="/recherche"
+            element={<EnConstruction titre="Recherche" />}
+          />
 
           {/* ===== RÔLE 5 — Mia : /, /annuaire, /admin/categories ===== */}
           <Route path="/" element={<EnConstruction titre="Accueil" />} />
-          <Route path="/annuaire" element={<EnConstruction titre="Annuaire" />} />
+          <Route
+            path="/annuaire"
+            element={<EnConstruction titre="Annuaire" />}
+          />
 
           {/* ===== RÔLE 6 — Casimir : /admin (tableau de bord) ===== */}
-          <Route path="/admin" element={<EnConstruction titre="Tableau de bord" />} />
+          <Route
+            path="/admin"
+            element={<EnConstruction titre="Tableau de bord" />}
+          />
 
           {/* ===== RÔLE 7 — Vernon : /actualites, /admin/annonces, /admin/newsletter ===== */}
-          <Route path="/actualites" element={<EnConstruction titre="Actualités" />} />
+          <Route
+            path="/actualites"
+            element={<EnConstruction titre="Actualités" />}
+          />
 
           {/* ===== RÔLE 8 — Eustache : /mon-compte, /confidentialite, /admin/comptes, /admin/journal ===== */}
 
