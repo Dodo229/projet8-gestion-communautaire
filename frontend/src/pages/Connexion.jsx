@@ -56,6 +56,12 @@ export default function Connexion() {
           {chargement ? "Connexion..." : "Se connecter"}
         </button>
       </form>
+      <a
+        href="/mot-de-passe-oublie"
+        className="mt-3 block text-blue-600 underline"
+      >
+        Mot de passe oublié ?
+      </a>
     </div>
   );
 }

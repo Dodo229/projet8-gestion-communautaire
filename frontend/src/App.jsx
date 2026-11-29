@@ -9,6 +9,7 @@ import Introuvable from "./pages/Introuvable";
 import Connexion from "./pages/Connexion";
 import RouteAdmin from "./components/RouteAdmin";
 import Inscription from "./pages/Inscription";
+import MotDePasseOublie from "./pages/MotDePasseOublie";
 import ReinitialiserMotDePasse from "./pages/ReinitialiserMotDePasse";
 // Rôle 3 — Eckson
 import MonProfil from "./pages/MonProfil";
@@ -32,6 +33,7 @@ export default function App() {
             path="/reinitialiser-mot-de-passe"
             element={<ReinitialiserMotDePasse />}
           />
+          <Route path="/mot-de-passe-oublie" element={<MotDePasseOublie />} />
           {/* ===== RÔLE 3 — Eckson : /mon-profil, /admin/profils ===== */}
           <Route path="/mon-profil" element={<MonProfil />} />
           <Route path="/admin/profils" element={<AdminProfils />} />
