@@ -105,4 +105,6 @@ Route::get('/mon-compte/donnees', [MonCompteController::class, 'donnees'])
 Route::delete('/mon-compte', [MonCompteController::class, 'destroy'])
     ->middleware('auth:sanctum');
 
+    
+
 // ==================== FIN RÔLE 8 ====================

@@ -14,6 +14,7 @@ import AdminProfils from './pages/admin/AdminProfils';
 // Rôle 6 — Casimir
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache
+import AdminComptes from './pages/admin/AdminComptes';
 
 export default function App() {
   return (
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/actualites" element={<EnConstruction titre="Actualités" />} />
 
           {/* ===== RÔLE 8 — Eustache : /mon-compte, /confidentialite, /admin/comptes, /admin/journal ===== */}
+          <Route path="/admin/comptes" element={<AdminComptes />} />
 
           {/* ===== Page introuvable : toujours en dernier ===== */}
           <Route path="*" element={<Introuvable />} />
