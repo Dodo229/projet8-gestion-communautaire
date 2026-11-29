@@ -24,6 +24,10 @@ use App\Http\Controllers\AuthController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/me', [AuthController::class, 'me']);
+});
 
 // ==================== FIN RÔLE 2 ====================
 
@@ -55,8 +59,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 // ==================== RÔLE 5 — Mia : annuaire et catégories ====================
+use App\Http\Controllers\CategorieController;
 
-
+Route::get('/categories', [CategorieController::class, 'index']);
+Route::get('/categories/{categorie}/profils', [CategorieController::class, 'profils']);
+Route::post('/admin/categories', [CategorieController::class, 'store'])->middleware(['auth:sanctum', 'admin']);
+Route::put('/admin/categories/{categorie}', [CategorieController::class, 'update'])->middleware(['auth:sanctum', 'admin']);
+Route::delete('/admin/categories/{categorie}', [CategorieController::class, 'destroy'])->middleware(['auth:sanctum', 'admin']);
 // ==================== FIN RÔLE 5 ====================
 
 
