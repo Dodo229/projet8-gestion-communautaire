@@ -17,6 +17,8 @@ import AdminCategories from './pages/admin/AdminCategories';
 // Rôle 6 — Casimir
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache
+// Rôle 9 — Arthur
+import Confidentialite from './pages/Confidentialite';
 
 export default function App() {
   return (
@@ -35,8 +37,7 @@ export default function App() {
           <Route path="/recherche" element={<EnConstruction titre="Recherche" />} />
 
           {/* ===== RÔLE 5 — Mia : /, /annuaire, /admin/categories ===== */}
-          <Route path="/" element={<Accueil />
-           } />
+          <Route path="/" element={<Accueil />} />
           <Route path="/annuaire" element={<Accueil />} />
           <Route path="/categories/:id" element={<AnnuaireCategorie />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
@@ -48,6 +49,9 @@ export default function App() {
           <Route path="/actualites" element={<EnConstruction titre="Actualités" />} />
 
           {/* ===== RÔLE 8 — Eustache : /mon-compte, /confidentialite, /admin/comptes, /admin/journal ===== */}
+
+          {/* ===== RÔLE 9 — Arthur : /confidentialite ===== */}
+          <Route path="/confidentialite" element={<Confidentialite />} />
 
           {/* ===== Page introuvable : toujours en dernier ===== */}
           <Route path="*" element={<Introuvable />} />
