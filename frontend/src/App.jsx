@@ -9,6 +9,7 @@ import Introuvable from "./pages/Introuvable";
 import Connexion from "./pages/Connexion";
 import RouteAdmin from "./components/RouteAdmin";
 import Inscription from "./pages/Inscription";
+import ReinitialiserMotDePasse from "./pages/ReinitialiserMotDePasse";
 // Rôle 3 — Eckson
 import MonProfil from "./pages/MonProfil";
 import AdminProfils from "./pages/admin/AdminProfils";
@@ -27,6 +28,10 @@ export default function App() {
           {/* ===== RÔLE 2 — Oremus : /inscription, /connexion, /mot-de-passe-oublie ===== */}
           <Route path="/connexion" element={<Connexion />} />
           <Route path="/inscription" element={<Inscription />} />
+          <Route
+            path="/reinitialiser-mot-de-passe"
+            element={<ReinitialiserMotDePasse />}
+          />
           {/* ===== RÔLE 3 — Eckson : /mon-profil, /admin/profils ===== */}
           <Route path="/mon-profil" element={<MonProfil />} />
           <Route path="/admin/profils" element={<AdminProfils />} />
