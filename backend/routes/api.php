@@ -94,6 +94,11 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('/annonces', [AnnonceController::class, 'store']);
     Route::put('/annonces/{annonce}', [AnnonceController::class, 'update']);
     Route::delete('/annonces/{annonce}', [AnnonceController::class, 'destroy']);
+
+    // Newsletter côté admin
+    Route::get('/newsletter', [NewsletterController::class, 'index']);
+    Route::post('/newsletter/envoyer', [NewsletterController::class, 'envoyer']);
+    Route::delete('/newsletter/{abonne}', [NewsletterController::class, 'destroy']);
 });
 
 // ==================== FIN RÔLE 7 ====================
