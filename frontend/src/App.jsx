@@ -17,8 +17,11 @@ import AdminCategories from './pages/admin/AdminCategories';
 // Rôle 6 — Casimir
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache
-import AdminComptes from './pages/admin/AdminComptes';
 
+import AdminComptes from './pages/admin/AdminComptes';
+import AdminJournal from './pages/admin/AdminJournal';
+import MonCompte from './pages/MonCompte';
+import Confidentialite from './pages/Confidentialite';
 export default function App() {
   return (
     <BrowserRouter>
@@ -50,6 +53,12 @@ export default function App() {
 
           {/* ===== RÔLE 8 — Eustache : /mon-compte, /confidentialite, /admin/comptes, /admin/journal ===== */}
           <Route path="/admin/comptes" element={<AdminComptes />} />
+          <Route path="/admin/journal" element={<AdminJournal />} />
+          <Route path="/mon-compte" element={<MonCompte />} />
+          <Route path="/confidentialite" element={<Confidentialite />} />
+
+          
+
 
           {/* ===== Page introuvable : toujours en dernier ===== */}
           <Route path="*" element={<Introuvable />} />
