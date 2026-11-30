@@ -23,6 +23,7 @@ import PageAccueil from "./pages/PageAccueil";
 import AnnuaireCategorie from "./pages/AnnuaireCategorie";
 import AdminCategories from "./pages/admin/AdminCategories";
 // Rôle 6 — Casimir
+import TableauDeBord from './pages/admin/TableauDeBord';
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache
 // Rôle 9 — Arthur
@@ -57,10 +58,7 @@ export default function App() {
           <Route path="/admin/categories" element={<AdminCategories />} />
 
           {/* ===== RÔLE 6 — Casimir : /admin (tableau de bord) ===== */}
-          <Route
-            path="/admin"
-            element={<EnConstruction titre="Tableau de bord" />}
-          />
+          <Route path="/admin" element={<TableauDeBord />} />
 
           {/* ===== RÔLE 7 — Vernon : /actualites, /admin/annonces, /admin/newsletter ===== */}
           <Route
