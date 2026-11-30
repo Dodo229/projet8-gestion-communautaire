@@ -9,6 +9,7 @@ const ONGLETS = [
   { to: "/admin/profils", label: "Profils", icone: "utilisateur" },
   { to: "/admin/categories", label: "Catégories", icone: "grille" },
   { to: "/admin/annonces", label: "Annonces", icone: "megaphone" },
+  { to: "/admin/newsletter", label: "Newsletter", icone: "message" },
 ];
 
 export default function EspaceAdmin() {
