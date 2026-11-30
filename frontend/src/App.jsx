@@ -15,10 +15,17 @@ import ReinitialiserMotDePasse from "./pages/ReinitialiserMotDePasse";
 import MonProfil from "./pages/MonProfil";
 import AdminProfils from "./pages/admin/AdminProfils";
 // Rôle 4 — Jean-Pierre
+import Recherche from "./pages/recherche/Recherche";
+import ProfilDetail from "./pages/recherche/ProfilDetail";
 // Rôle 5 — Mia
+import Accueil from "./pages/Accueil";
+import AnnuaireCategorie from "./pages/AnnuaireCategorie";
+import AdminCategories from "./pages/admin/AdminCategories";
 // Rôle 6 — Casimir
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache
+// Rôle 9 — Arthur
+import Confidentialite from "./pages/Confidentialite";
 
 export default function App() {
   return (
@@ -39,17 +46,14 @@ export default function App() {
           <Route path="/admin/profils" element={<AdminProfils />} />
 
           {/* ===== RÔLE 4 — Jean-Pierre : /recherche, /profils/:id ===== */}
-          <Route
-            path="/recherche"
-            element={<EnConstruction titre="Recherche" />}
-          />
+          <Route path="/recherche" element={<Recherche />} />
+          <Route path="/profils/:id" element={<ProfilDetail />} />
 
           {/* ===== RÔLE 5 — Mia : /, /annuaire, /admin/categories ===== */}
-          <Route path="/" element={<EnConstruction titre="Accueil" />} />
-          <Route
-            path="/annuaire"
-            element={<EnConstruction titre="Annuaire" />}
-          />
+          <Route path="/" element={<Accueil />} />
+          <Route path="/annuaire" element={<Accueil />} />
+          <Route path="/categories/:id" element={<AnnuaireCategorie />} />
+          <Route path="/admin/categories" element={<AdminCategories />} />
 
           {/* ===== RÔLE 6 — Casimir : /admin (tableau de bord) ===== */}
           <Route
@@ -64,6 +68,9 @@ export default function App() {
           />
 
           {/* ===== RÔLE 8 — Eustache : /mon-compte, /confidentialite, /admin/comptes, /admin/journal ===== */}
+
+          {/* ===== RÔLE 9 — Arthur : /confidentialite ===== */}
+          <Route path="/confidentialite" element={<Confidentialite />} />
 
           {/* ===== Page introuvable : toujours en dernier ===== */}
           <Route path="*" element={<Introuvable />} />

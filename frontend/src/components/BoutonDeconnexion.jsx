@@ -1,6 +1,6 @@
 import api from "../api";
 
-export default function BoutonDeconnexion() {
+export default function BoutonDeconnexion({ className = "" }) {
   async function seDeconnecter() {
     try {
       await api.post("/logout");
@@ -14,7 +14,7 @@ export default function BoutonDeconnexion() {
   }
 
   return (
-    <button type="button" onClick={seDeconnecter}>
+    <button type="button" onClick={seDeconnecter} className={className}>
       Déconnexion
     </button>
   );

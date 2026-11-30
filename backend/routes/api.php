@@ -55,14 +55,23 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 // ==================== RÔLE 4 — Jean-Pierre : recherche et consultation ====================
+use App\Http\Controllers\RechercheController;
 
+Route::get('/profils', [RechercheController::class, 'index']);
+Route::get('/profils/filtres', [RechercheController::class, 'filtres']);
+Route::get('/profils/{id}', [RechercheController::class, 'show'])->whereNumber('id');
 
 // ==================== FIN RÔLE 4 ====================
 
 
 // ==================== RÔLE 5 — Mia : annuaire et catégories ====================
+use App\Http\Controllers\CategorieController;
 
-
+Route::get('/categories', [CategorieController::class, 'index']);
+Route::get('/categories/{categorie}/profils', [CategorieController::class, 'profils']);
+Route::post('/admin/categories', [CategorieController::class, 'store'])->middleware(['auth:sanctum', 'admin']);
+Route::put('/admin/categories/{categorie}', [CategorieController::class, 'update'])->middleware(['auth:sanctum', 'admin']);
+Route::delete('/admin/categories/{categorie}', [CategorieController::class, 'destroy'])->middleware(['auth:sanctum', 'admin']);
 // ==================== FIN RÔLE 5 ====================
 
 
@@ -93,10 +102,27 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\UserAdminController;
 
-// DÉSACTIVÉES en attendant le middleware admin d'Oremus.
-// À réactiver avec ->middleware(['auth:sanctum', 'admin']) :
-// Route::get('/admin/journal', [JournalController::class, 'index']);
-// Route::get('/admin/users', [UserAdminController::class, 'index']);
-// Route::patch('/admin/users/{id}', [UserAdminController::class, 'update']);
+
+Route::get('/admin/journal', [JournalController::class, 'index'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+Route::get('/admin/users', [UserAdminController::class, 'index'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+Route::patch('/admin/users/{id}', [UserAdminController::class, 'update'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+    use App\Http\Controllers\MonCompteController;
+
+Route::get('/mon-compte/donnees', [MonCompteController::class, 'donnees'])
+    ->middleware('auth:sanctum');
+
+Route::delete('/mon-compte', [MonCompteController::class, 'destroy'])
+    ->middleware('auth:sanctum');
 
 // ==================== FIN RÔLE 8 ====================
+// ===== RÔLE 9 — Arthur : exports et données =====
+Route::get('/admin/export/excel', [\App\Http\Controllers\ExportController::class, 'excel'])->middleware(['auth:sanctum', 'admin']);
+Route::get('/admin/export/pdf', [\App\Http\Controllers\ExportController::class, 'pdf'])->middleware(['auth:sanctum', 'admin']);
+Route::get('/mon-compte/donnees', [\App\Http\Controllers\ExportController::class, 'mesDonnees'])->middleware('auth:sanctum');
+// ===== FIN RÔLE 9 =====
