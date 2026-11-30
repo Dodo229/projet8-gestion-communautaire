@@ -75,7 +75,9 @@ Route::delete('/admin/categories/{categorie}', [CategorieController::class, 'des
 
 
 // ==================== RÔLE 6 — Casimir : tableau de bord et statistiques ====================
+use App\Http\Controllers\StatsController;
 
+Route::get('/admin/stats', [StatsController::class, 'index'])->middleware(['auth:sanctum', 'admin']);
 
 // ==================== FIN RÔLE 6 ====================
 
