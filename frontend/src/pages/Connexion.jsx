@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api";
+import CadreAuth, { Champ, Message, BoutonEnvoyer } from "../components/CadreAuth";
 
 export default function Connexion() {
   const [email, setEmail] = useState("");
@@ -28,40 +30,46 @@ export default function Connexion() {
   }
 
   return (
-    <div className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-bold mb-4">Connexion</h1>
-      <form onSubmit={envoyer} className="flex flex-col gap-3">
-        <input
+    <CadreAuth
+      titre="Bon retour !"
+      sousTitre="Connectez-vous pour gérer votre profil."
+      bas={
+        <>
+          Pas encore de compte ?{" "}
+          <Link to="/inscription" className="font-semibold text-primaire hover:underline">
+            Créer mon profil
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={envoyer} className="flex flex-col gap-5">
+        <Champ
+          label="Adresse e-mail"
           type="email"
-          placeholder="Email"
+          placeholder="vous@exemple.bj"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="border p-2 rounded"
           required
         />
-        <input
-          type="password"
-          placeholder="Mot de passe"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="rounded border p-2"
-          required
-        />
-        {erreur && <p className="text-red-600">{erreur}</p>}
-        <button
-          type="submit"
-          disabled={chargement}
-          className="rounded bg-blue-600 p-2 text-white disabled:opacity-50"
-        >
-          {chargement ? "Connexion..." : "Se connecter"}
-        </button>
+        <div>
+          <Champ
+            label="Mot de passe"
+            type="password"
+            placeholder="Votre mot de passe"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <Link
+            to="/mot-de-passe-oublie"
+            className="mt-2 inline-block text-sm font-semibold text-primaire hover:underline"
+          >
+            Mot de passe oublié ?
+          </Link>
+        </div>
+        <Message erreur>{erreur}</Message>
+        <BoutonEnvoyer chargement={chargement} texte="Se connecter" texteChargement="Connexion..." />
       </form>
-      <a
-        href="/mot-de-passe-oublie"
-        className="mt-3 block text-blue-600 underline"
-      >
-        Mot de passe oublié ?
-      </a>
-    </div>
+    </CadreAuth>
   );
 }

@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api";
+import CadreAuth, { Champ, Message, BoutonEnvoyer } from "../components/CadreAuth";
 
 export default function Inscription() {
   const [name, setName] = useState("");
@@ -37,50 +39,62 @@ export default function Inscription() {
   }
 
   return (
-    <div className="mx-auto max-w-md p-6">
-      <h1 className="mb-4 text-2xl font-bold">Inscription</h1>
-      <form onSubmit={envoyer} className="flex flex-col gap-3">
-        <input
-          type="text"
-          placeholder="Nom complet"
+    <CadreAuth
+      titre="Créer mon profil"
+      sousTitre="Quelques secondes suffisent. Vous compléterez votre profil ensuite."
+      bas={
+        <>
+          Déjà inscrit ?{" "}
+          <Link to="/connexion" className="font-semibold text-primaire hover:underline">
+            Se connecter
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={envoyer} className="flex flex-col gap-5">
+        <Champ
+          label="Nom complet"
+          placeholder="Ex. : Afiavi Houngbo"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="rounded border p-2"
           required
         />
-        <input
+        <Champ
+          label="Adresse e-mail"
           type="email"
-          placeholder="Adresse e-mail"
+          placeholder="vous@exemple.bj"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded border p-2"
           required
         />
-        <input
-          type="password"
-          placeholder="Mot de passe (8 caractères minimum)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="rounded border p-2"
-          required
-        />
-        <input
-          type="password"
-          placeholder="Confirmer le mot de passe"
-          value={confirmation}
-          onChange={(e) => setConfirmation(e.target.value)}
-          className="rounded border p-2"
-          required
-        />
-        {erreur && <p className="text-red-600">{erreur}</p>}
-        <button
-          type="submit"
-          disabled={chargement}
-          className="rounded bg-blue-600 p-2 text-white disabled:opacity-50"
-        >
-          {chargement ? "Inscription..." : "S'inscrire"}
-        </button>
+        <div className="grid gap-5">
+          <Champ
+            label="Mot de passe"
+            type="password"
+            placeholder="8 caractères minimum"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <Champ
+            label="Confirmation"
+            type="password"
+            placeholder="Le même mot de passe"
+            value={confirmation}
+            onChange={(e) => setConfirmation(e.target.value)}
+            required
+          />
+        </div>
+        <Message erreur>{erreur}</Message>
+        <BoutonEnvoyer chargement={chargement} texte="S'inscrire" texteChargement="Inscription..." />
+        <p className="text-xs text-gris text-center">
+          En vous inscrivant, vous acceptez notre{" "}
+          <Link to="/confidentialite" className="underline hover:text-primaire">
+            politique de confidentialité
+          </Link>
+          .
+        </p>
       </form>
-    </div>
+    </CadreAuth>
   );
 }
