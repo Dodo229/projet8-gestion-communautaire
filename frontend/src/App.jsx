@@ -23,11 +23,6 @@ import PageAccueil from "./pages/PageAccueil";
 import AnnuaireCategorie from "./pages/AnnuaireCategorie";
 import AdminCategories from "./pages/admin/AdminCategories";
 // Rôle 6 — Casimir
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Menu from './components/Menu';
-import PiedDePage from './components/PiedDePage';
-import EnConstruction from './pages/EnConstruction';
-import Introuvable from './pages/Introuvable';
 import TableauDeBord from './pages/admin/TableauDeBord';
 // Rôle 7 — Vernon
 // Rôle 8 — Eustache

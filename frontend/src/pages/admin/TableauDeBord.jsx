@@ -4,6 +4,7 @@ import {
   PieChart, Pie, Legend, ResponsiveContainer,
 } from 'recharts';
 import api from '../../api';
+import Bouton from '../../components/Bouton';
 import { statsMock } from './statsMock';
 
 // true = fausses données ; false = vraie API Laravel
@@ -108,6 +109,20 @@ export default function TableauDeBord() {
     charger();
   }, []);
 
+  async function telecharger(type) {
+  try {
+    const res = await api.get(`/admin/export/${type}`, { responseType: 'blob' });
+    const url = URL.createObjectURL(res.data);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = type === 'excel' ? 'profils.xlsx' : 'profils.pdf';
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    alert("L'export a échoué. Regarde la console (F12).");
+  }
+}
+
   if (erreur) {
     return (
       <section className="mx-auto max-w-6xl p-4 text-left">
@@ -144,8 +159,11 @@ export default function TableauDeBord() {
           <h1 className="font-[Sora] text-2xl font-bold text-[#0F6B4F]">Tableau de bord</h1>
           <p className="text-sm text-[#5F6B66]">Vue d'ensemble des profils de la commune</p>
         </div>
-        {/* Emplacement du composant BoutonsExport d'Arthur (rôle 9) */}
-        {/* <BoutonsExport /> */}
+       <div className="flex gap-3">
+  <Bouton onClick={() => telecharger('excel')}>Exporter en Excel</Bouton>
+  <Bouton variante="contour" onClick={() => telecharger('pdf')}>Exporter en PDF</Bouton>
+</div>
+       
       </header>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
