@@ -6,21 +6,11 @@ import Badge from "../components/Badge";
 import NewsletterForm from "../components/NewsletterForm";
 import BanniereAccueil from "../components/BanniereAccueil";
 import Apparition, { Compteur } from "../components/Apparition";
+import CarteCategorie from "../components/CarteCategorie";
 
 // Page d'accueil d'Adtatis : présentation de la plateforme.
 // Elle n'utilise que des adresses API qui existent déjà :
 // /profils (nombre total), /categories (liste + nombre), /annonces (dernières nouvelles).
-
-// Une photo pour illustrer chaque catégorie (selon son nom)
-const PHOTO_CATEGORIE = {
-  "Artisans": "/images/menuisier.jpg",
-  "Commerçants": "/images/commercante.jpg",
-  "Cadres administratifs": "/images/bureau.jpg",
-  "Cadres techniques": "/images/architecte.jpg",
-  "Chefs d'entreprise": "/images/logistique.jpg",
-  "Jeunes entrepreneurs": "/images/equipe.jpg",
-  "Investisseurs / partenaires": "/images/equipe.jpg",
-};
 
 export default function PageAccueil() {
   const [categories, setCategories] = useState([]);
@@ -150,36 +140,6 @@ function Chiffre({ valeur, suffixe, libelle, delai }) {
         <p className="mt-1 text-xs sm:text-base text-gris">{libelle}</p>
       </div>
     </Apparition>
-  );
-}
-
-function CarteCategorie({ categorie: c }) {
-  const photo = PHOTO_CATEGORIE[c.nom];
-  return (
-    <Link
-      to={`/categories/${c.id}`}
-      className="group relative block h-64 rounded-2xl overflow-hidden shadow-md bg-primaire transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-    >
-      {photo && (
-        <img
-          src={photo}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110"
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-t from-primaire-fonce via-primaire-fonce/40 to-transparent transition duration-300 group-hover:via-primaire-fonce/60" />
-      <div className="absolute inset-x-0 bottom-0 p-5">
-        <span className="inline-block rounded-full bg-accent text-texte text-xs font-bold px-3 py-1">
-          {c.profils_count} profil{c.profils_count > 1 ? "s" : ""}
-        </span>
-        <h3 className="mt-2 text-xl font-bold leading-tight" style={{ color: "white" }}>
-          {c.nom}
-        </h3>
-        <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-white/80 transition group-hover:text-accent">
-          Découvrir <span className="transition group-hover:translate-x-1">→</span>
-        </span>
-      </div>
-    </Link>
   );
 }
 
