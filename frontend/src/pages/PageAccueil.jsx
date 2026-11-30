@@ -4,10 +4,14 @@ import api from "../api";
 import Carte from "../components/Carte";
 import Badge from "../components/Badge";
 import NewsletterForm from "../components/NewsletterForm";
+import BanniereAccueil from "../components/BanniereAccueil";
+import Apparition, { Compteur } from "../components/Apparition";
+import CarteCategorie from "../components/CarteCategorie";
 
 // Page d'accueil d'Adtatis : présentation de la plateforme.
 // Elle n'utilise que des adresses API qui existent déjà :
 // /profils (nombre total), /categories (liste + nombre), /annonces (dernières nouvelles).
+
 export default function PageAccueil() {
   const [categories, setCategories] = useState([]);
   const [totalProfils, setTotalProfils] = useState(null);
@@ -26,149 +30,139 @@ export default function PageAccueil() {
 
   return (
     <div>
-      {/* ---------- Bannière ---------- */}
-      <section className="bg-primaire text-white">
-        <div className="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-[1fr_auto] gap-10 items-center">
-          <div>
-            <p className="text-accent font-semibold uppercase tracking-wide text-sm">
-              Plateforme de la Mairie
-            </p>
-            <h1 className="mt-3 text-3xl md:text-5xl font-bold leading-tight" style={{ color: "white" }}>
-              Les talents de notre commune, réunis en un seul endroit.
-            </h1>
-            <p className="mt-4 text-white/85 text-lg max-w-xl">
-              Cadres, artisans, commerçants et entrepreneurs : trouvez la bonne personne,
-              ou faites-vous connaître en créant votre profil.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/recherche"
-                className="px-5 py-3 rounded-lg font-semibold bg-accent text-texte hover:opacity-90 transition"
-              >
-                Rechercher un profil
-              </Link>
-              <Link
-                to="/inscription"
-                className="px-5 py-3 rounded-lg font-semibold border border-white text-white hover:bg-white hover:text-primaire transition"
-              >
-                Créer mon profil
-              </Link>
-            </div>
-          </div>
-          <img
-            src="/logo-blanc.png"
-            alt=""
-            className="hidden md:block w-64 h-64"
-          />
-        </div>
-      </section>
+      <BanniereAccueil />
 
       {/* ---------- Chiffres ---------- */}
-      <section className="max-w-6xl mx-auto px-4 -mt-8">
+      <section className="relative max-w-6xl mx-auto px-4 -mt-10">
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
-          <Chiffre valeur={totalProfils ?? "…"} libelle="profils validés" />
-          <Chiffre valeur={categories.length || "…"} libelle="catégories de métiers" />
-          <Chiffre valeur="100 %" libelle="gratuit pour les habitants" />
+          <Chiffre valeur={totalProfils} libelle="profils validés" delai={0} />
+          <Chiffre valeur={categories.length || null} libelle="catégories de métiers" delai={120} />
+          <Chiffre valeur={100} suffixe=" %" libelle="gratuit pour les habitants" delai={240} />
         </div>
       </section>
 
       {/* ---------- Catégories ---------- */}
-      <section className="max-w-6xl mx-auto px-4 mt-14">
-        <div className="flex items-end justify-between gap-4 flex-wrap">
+      <section className="max-w-6xl mx-auto px-4 mt-20">
+        <Apparition className="flex items-end justify-between gap-4 flex-wrap">
           <div>
-            <h2 className="text-2xl font-bold">Explorer par catégorie</h2>
-            <p className="text-gris mt-1">Les catégories les plus représentées.</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Annuaire</p>
+            <h2 className="text-3xl font-bold mt-1">Explorer par catégorie</h2>
           </div>
-          <Link to="/annuaire" className="text-primaire font-semibold hover:underline">
-            Voir tout l'annuaire →
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {principales.map((c) => (
-            <Link key={c.id} to={`/categories/${c.id}`} className="group">
-              <Carte className="h-full group-hover:border-primaire transition">
-                <h3 className="font-semibold text-lg">{c.nom}</h3>
-                <div className="mt-3">
-                  <Badge>
-                    {c.profils_count} profil{c.profils_count > 1 ? "s" : ""}
-                  </Badge>
-                </div>
-              </Carte>
-            </Link>
+          <LienFleche to="/annuaire">Voir tout l'annuaire</LienFleche>
+        </Apparition>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {principales.map((c, i) => (
+            <Apparition key={c.id} delai={i * 100}>
+              <CarteCategorie categorie={c} />
+            </Apparition>
           ))}
         </div>
       </section>
 
       {/* ---------- Comment ça marche ---------- */}
-      <section className="max-w-6xl mx-auto px-4 mt-14">
-        <h2 className="text-2xl font-bold">Comment ça marche ?</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <Etape numero="1" titre="Créez votre compte">
-            Inscrivez-vous en quelques secondes avec votre e-mail.
-          </Etape>
-          <Etape numero="2" titre="Remplissez votre profil">
-            Métier, compétences, expériences, CV : présentez votre parcours.
-          </Etape>
-          <Etape numero="3" titre="Soyez visible">
-            Une fois validé par la mairie, votre profil apparaît dans l'annuaire.
-          </Etape>
+      <section className="mt-24 bg-white border-y border-contour">
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <Apparition className="text-center max-w-xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Simple et gratuit</p>
+            <h2 className="text-3xl font-bold mt-1">Comment ça marche ?</h2>
+          </Apparition>
+          <div className="mt-12 grid gap-6 md:grid-cols-3 relative">
+            {/* Ligne pointillée qui relie les étapes (ordinateur) */}
+            <div className="hidden md:block absolute top-7 left-[16%] right-[16%] border-t-2 border-dashed border-contour" />
+            <Etape numero="1" titre="Créez votre compte" delai={0}>
+              Inscrivez-vous en quelques secondes avec votre e-mail.
+            </Etape>
+            <Etape numero="2" titre="Remplissez votre profil" delai={150}>
+              Métier, compétences, expériences, CV : présentez votre parcours.
+            </Etape>
+            <Etape numero="3" titre="Soyez visible" delai={300}>
+              Une fois validé par la mairie, votre profil apparaît dans l'annuaire.
+            </Etape>
+          </div>
         </div>
       </section>
 
       {/* ---------- Dernières actualités ---------- */}
       {annonces.length > 0 && (
-        <section className="max-w-6xl mx-auto px-4 mt-14">
-          <div className="flex items-end justify-between gap-4 flex-wrap">
-            <h2 className="text-2xl font-bold">Dernières actualités</h2>
-            <Link to="/actualites" className="text-primaire font-semibold hover:underline">
-              Toutes les actualités →
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {annonces.map((a) => (
-              <Carte key={a.id}>
-                <Badge couleur={a.type === "actualite" ? "vert" : "accent"}>{a.type === "actualite" ? "Actualité" : "Annonce"}</Badge>
-                <h3 className="mt-3 font-semibold text-lg">{a.titre}</h3>
-                <p className="mt-2 text-gris line-clamp-3">{a.contenu}</p>
-              </Carte>
+        <section className="max-w-6xl mx-auto px-4 mt-20">
+          <Apparition className="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">La mairie informe</p>
+              <h2 className="text-3xl font-bold mt-1">Dernières actualités</h2>
+            </div>
+            <LienFleche to="/actualites">Toutes les actualités</LienFleche>
+          </Apparition>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {annonces.map((a, i) => (
+              <Apparition key={a.id} delai={i * 100}>
+                <Carte className="h-full transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-primaire/40">
+                  <Badge couleur={a.type === "actualite" ? "vert" : "accent"}>
+                    {a.type === "actualite" ? "Actualité" : "Annonce"}
+                  </Badge>
+                  <h3 className="mt-3 font-semibold text-lg">{a.titre}</h3>
+                  <p className="mt-2 text-gris line-clamp-3">{a.contenu}</p>
+                </Carte>
+              </Apparition>
             ))}
           </div>
         </section>
       )}
 
       {/* ---------- Newsletter ---------- */}
-      <section className="max-w-6xl mx-auto px-4 mt-14">
-        <div className="bg-primaire-clair rounded-carte p-6 md:p-10 grid md:grid-cols-2 gap-6 items-center">
-          <div>
-            <h2 className="text-2xl font-bold">Restez informé</h2>
-            <p className="text-gris mt-2">
-              Recevez les annonces et opportunités de la mairie directement par e-mail.
-            </p>
+      <section className="max-w-6xl mx-auto px-4 mt-20">
+        <Apparition>
+          <div className="relative overflow-hidden rounded-3xl bg-primaire p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center">
+            <span className="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-accent/30 animate-flottement" />
+            <span className="absolute right-1/3 -bottom-16 w-32 h-32 rounded-full bg-white/10 animate-flottement" style={{ animationDelay: "2s" }} />
+            <div className="relative">
+              <h2 className="text-3xl font-bold" style={{ color: "white" }}>Restez informé</h2>
+              <p className="text-white/80 mt-2">
+                Recevez les annonces et opportunités de la mairie directement par e-mail.
+              </p>
+            </div>
+            <div className="relative bg-white rounded-2xl p-4 shadow-xl">
+              <NewsletterForm />
+            </div>
           </div>
-          <NewsletterForm />
-        </div>
+        </Apparition>
       </section>
     </div>
   );
 }
 
-function Chiffre({ valeur, libelle }) {
+function Chiffre({ valeur, suffixe, libelle, delai }) {
   return (
-    <div className="bg-white rounded-carte border border-contour shadow-sm p-3 sm:p-6 text-center">
-      <p className="font-titre text-2xl sm:text-4xl font-bold text-primaire">{valeur}</p>
-      <p className="mt-1 text-xs sm:text-base text-gris">{libelle}</p>
-    </div>
+    <Apparition delai={delai}>
+      <div className="bg-white rounded-2xl border border-contour shadow-lg p-3 sm:p-6 text-center transition hover:-translate-y-1 hover:shadow-xl">
+        <p className="font-titre text-2xl sm:text-5xl font-bold text-primaire">
+          <Compteur valeur={valeur} suffixe={suffixe} />
+        </p>
+        <p className="mt-1 text-xs sm:text-base text-gris">{libelle}</p>
+      </div>
+    </Apparition>
   );
 }
 
-function Etape({ numero, titre, children }) {
+function Etape({ numero, titre, children, delai }) {
   return (
-    <Carte>
-      <span className="w-10 h-10 rounded-full bg-accent text-texte font-titre font-bold flex items-center justify-center">
+    <Apparition delai={delai} className="relative text-center group">
+      <span className="relative mx-auto w-14 h-14 rounded-2xl bg-accent text-texte font-titre text-xl font-bold flex items-center justify-center shadow-lg transition duration-300 group-hover:rotate-12 group-hover:scale-110">
         {numero}
       </span>
-      <h3 className="mt-4 font-semibold text-lg">{titre}</h3>
-      <p className="mt-1 text-gris">{children}</p>
-    </Carte>
+      <h3 className="mt-5 font-semibold text-xl">{titre}</h3>
+      <p className="mt-2 text-gris max-w-xs mx-auto">{children}</p>
+    </Apparition>
+  );
+}
+
+function LienFleche({ to, children }) {
+  return (
+    <Link
+      to={to}
+      className="group inline-flex items-center gap-2 rounded-full border-2 border-primaire px-5 py-2 font-semibold text-primaire transition hover:bg-primaire hover:text-white active:scale-95"
+    >
+      {children}
+      <span className="transition group-hover:translate-x-1">→</span>
+    </Link>
   );
 }

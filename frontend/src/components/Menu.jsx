@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import BoutonDeconnexion from "./BoutonDeconnexion";
 
 // Barre de navigation Adtatis, en haut de toutes les pages.
@@ -17,11 +17,11 @@ const icones = {
   compte: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
 };
 
-function Icone({ nom }) {
+function Icone({ nom, className = "w-5 h-5" }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="w-5 h-5 shrink-0"
+      className={`${className} shrink-0`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -34,12 +34,11 @@ function Icone({ nom }) {
   );
 }
 
-// Lien de la barre ordinateur
+// Lien de la barre ordinateur : une « pilule » arrondie.
+// La pastille verte qui glisse derrière le lien actif est dessinée à part (voir plus bas).
 function styleLien({ isActive }) {
-  return `px-3 py-2 rounded-lg font-semibold transition ${
-    isActive
-      ? "bg-primaire-clair text-primaire"
-      : "text-texte hover:text-primaire"
+  return `relative z-10 flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm transition-colors duration-300 active:scale-95 ${
+    isActive ? "text-white" : "text-texte hover:text-primaire hover:bg-primaire-clair"
   }`;
 }
 
@@ -71,27 +70,71 @@ export default function Menu() {
 
   const fermer = () => setOuvert(false);
 
+  // Pastille verte qui glisse sous le lien de la page actuelle
+  const location = useLocation();
+  const refsLiens = useRef({});
+  const [pastille, setPastille] = useState(null);
+  useLayoutEffect(() => {
+    const placer = () => {
+      const actif = liens.find((l) =>
+        l.to === "/" ? location.pathname === "/" : location.pathname.startsWith(l.to),
+      );
+      const el = actif && refsLiens.current[actif.to];
+      setPastille(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
+    };
+    placer();
+    // On replace la pastille si la fenêtre change de taille ou quand les polices sont chargées
+    window.addEventListener("resize", placer);
+    document.fonts?.ready.then(placer);
+    return () => window.removeEventListener("resize", placer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname, role]);
+
+  // L'en-tête prend une ombre quand on fait défiler la page
+  const [defile, setDefile] = useState(false);
+  useEffect(() => {
+    const surDefilement = () => setDefile(window.scrollY > 10);
+    surDefilement();
+    window.addEventListener("scroll", surDefilement);
+    return () => window.removeEventListener("scroll", surDefilement);
+  }, []);
+
   return (
     <>
-      <header className="bg-white border-b border-contour sticky top-0 z-20">
+      <header
+        className={`sticky top-0 z-20 transition-all duration-300 ${
+          defile
+            ? "bg-white/85 backdrop-blur-lg shadow-md border-b border-transparent"
+            : "bg-white border-b border-contour"
+        }`}
+      >
         <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           {/* ---------- Logo ---------- */}
-          <Link to="/" className="flex items-center gap-2" onClick={fermer}>
-            <img src="/logo.png" alt="" className="h-10 w-10" />
+          <Link to="/" className="group flex items-center gap-2" onClick={fermer}>
+            <img src="/logo.png" alt="" className="h-10 w-10 transition duration-500 group-hover:rotate-[360deg]" />
             <span className="font-titre font-bold text-xl text-primaire">
               Adtatis
             </span>
           </Link>
 
           {/* ---------- Liens (ordinateur) ---------- */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex relative items-center gap-1 rounded-full bg-fond border border-contour p-1.5 shadow-inner">
+            {/* Pastille verte qui glisse */}
+            <span
+              className={`absolute top-1.5 bottom-1.5 rounded-full bg-primaire shadow-md transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                pastille ? "opacity-100" : "opacity-0"
+              }`}
+              style={pastille ? { left: pastille.left, width: pastille.width } : undefined}
+            />
             {liens.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 end={l.to === "/"}
+                ref={(el) => (refsLiens.current[l.to] = el)}
                 className={styleLien}
               >
+                <Icone nom={l.icone} className="w-4 h-4" />
                 {l.label}
               </NavLink>
             ))}
@@ -101,9 +144,9 @@ export default function Menu() {
           <div className="hidden md:flex items-center gap-2">
             <Link
               to={connecte ? "/mon-profil" : "/connexion"}
-              className={`px-4 py-2 rounded-lg font-semibold transition ${
+              className={`px-5 py-2.5 rounded-full font-semibold transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 ${
                 connecte
-                  ? "border border-primaire text-primaire hover:bg-primaire hover:text-white"
+                  ? "border-2 border-primaire text-primaire hover:bg-primaire hover:text-white"
                   : "bg-primaire text-white hover:bg-primaire-fonce"
               }`}
             >

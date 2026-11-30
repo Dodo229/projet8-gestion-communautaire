@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Menu from "./components/Menu";
 import PiedDePage from "./components/PiedDePage";
-import EnConstruction from "./pages/EnConstruction";
+import EspaceAdmin from "./components/EspaceAdmin";
 import Introuvable from "./pages/Introuvable";
 
 // ===== IMPORTS : chacun ajoute les imports de SES pages sous son nom =====
@@ -25,6 +25,8 @@ import AdminCategories from "./pages/admin/AdminCategories";
 // Rôle 6 — Casimir
 import TableauDeBord from './pages/admin/TableauDeBord';
 // Rôle 7 — Vernon
+import Actualites from "./pages/Actualites";
+import AdminAnnonces from "./pages/admin/AdminAnnonces";
 // Rôle 8 — Eustache
 // Rôle 9 — Arthur
 import Confidentialite from "./pages/Confidentialite";
@@ -45,7 +47,6 @@ export default function App() {
           <Route path="/mot-de-passe-oublie" element={<MotDePasseOublie />} />
           {/* ===== RÔLE 3 — Eckson : /mon-profil, /admin/profils ===== */}
           <Route path="/mon-profil" element={<MonProfil />} />
-          <Route path="/admin/profils" element={<AdminProfils />} />
 
           {/* ===== RÔLE 4 — Jean-Pierre : /recherche, /profils/:id ===== */}
           <Route path="/recherche" element={<Recherche />} />
@@ -55,16 +56,26 @@ export default function App() {
           <Route path="/" element={<PageAccueil />} />
           <Route path="/annuaire" element={<Accueil />} />
           <Route path="/categories/:id" element={<AnnuaireCategorie />} />
-          <Route path="/admin/categories" element={<AdminCategories />} />
 
-          {/* ===== RÔLE 6 — Casimir : /admin (tableau de bord) ===== */}
-          <Route path="/admin" element={<TableauDeBord />} />
+          {/* ===== ESPACE ADMIN : toutes les pages /admin, réservées aux admins =====
+               EspaceAdmin affiche les onglets, puis la page choisie.
+               Pour ajouter une page : une ligne ici + un onglet dans components/EspaceAdmin.jsx */}
+          <Route
+            path="/admin"
+            element={
+              <RouteAdmin>
+                <EspaceAdmin />
+              </RouteAdmin>
+            }
+          >
+            <Route index element={<TableauDeBord />} />{/* Rôle 6 — Casimir */}
+            <Route path="profils" element={<AdminProfils />} />{/* Rôle 3 — Eckson */}
+            <Route path="categories" element={<AdminCategories />} />{/* Rôle 5 — Mia */}
+            <Route path="annonces" element={<AdminAnnonces />} />{/* Rôle 7 — Vernon */}
+          </Route>
 
           {/* ===== RÔLE 7 — Vernon : /actualites, /admin/annonces, /admin/newsletter ===== */}
-          <Route
-            path="/actualites"
-            element={<EnConstruction titre="Actualités" />}
-          />
+          <Route path="/actualites" element={<Actualites />} />
 
           {/* ===== RÔLE 8 — Eustache : /mon-compte, /confidentialite, /admin/comptes, /admin/journal ===== */}
 
