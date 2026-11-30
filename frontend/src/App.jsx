@@ -27,6 +27,7 @@ import TableauDeBord from './pages/admin/TableauDeBord';
 // Rôle 7 — Vernon
 import Actualites from "./pages/Actualites";
 import AdminAnnonces from "./pages/admin/AdminAnnonces";
+import AdminNewsletter from "./pages/admin/AdminNewsletter";
 // Rôle 8 — Eustache
 // Rôle 9 — Arthur
 import Confidentialite from "./pages/Confidentialite";
@@ -72,6 +73,7 @@ export default function App() {
             <Route path="profils" element={<AdminProfils />} />{/* Rôle 3 — Eckson */}
             <Route path="categories" element={<AdminCategories />} />{/* Rôle 5 — Mia */}
             <Route path="annonces" element={<AdminAnnonces />} />{/* Rôle 7 — Vernon */}
+            <Route path="newsletter" element={<AdminNewsletter />} />{/* Rôle 7 — Vernon */}
           </Route>
 
           {/* ===== RÔLE 7 — Vernon : /actualites, /admin/annonces, /admin/newsletter ===== */}
