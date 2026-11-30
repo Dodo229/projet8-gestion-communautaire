@@ -77,9 +77,7 @@ export default function Menu() {
         <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           {/* ---------- Logo ---------- */}
           <Link to="/" className="flex items-center gap-2" onClick={fermer}>
-            <span className="w-9 h-9 rounded-lg bg-primaire text-white font-titre font-bold flex items-center justify-center">
-              A
-            </span>
+            <img src="/logo.png" alt="" className="h-10 w-10" />
             <span className="font-titre font-bold text-xl text-primaire">
               Adtatis
             </span>
@@ -153,9 +151,7 @@ export default function Menu() {
 
         {/* Logo */}
         <div className="flex flex-col items-center gap-2 pb-8">
-          <span className="w-20 h-20 rounded-full bg-white text-primaire font-titre font-bold text-4xl flex items-center justify-center">
-            A
-          </span>
+          <img src="/logo-blanc.png" alt="" className="h-20 w-20" />
           <span className="font-titre font-bold text-2xl text-white">
             Adtatis
           </span>

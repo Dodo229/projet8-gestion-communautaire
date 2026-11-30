@@ -19,6 +19,7 @@ import Recherche from "./pages/recherche/Recherche";
 import ProfilDetail from "./pages/recherche/ProfilDetail";
 // Rôle 5 — Mia
 import Accueil from "./pages/Accueil";
+import PageAccueil from "./pages/PageAccueil";
 import AnnuaireCategorie from "./pages/AnnuaireCategorie";
 import AdminCategories from "./pages/admin/AdminCategories";
 // Rôle 6 — Casimir
@@ -50,7 +51,7 @@ export default function App() {
           <Route path="/profils/:id" element={<ProfilDetail />} />
 
           {/* ===== RÔLE 5 — Mia : /, /annuaire, /admin/categories ===== */}
-          <Route path="/" element={<Accueil />} />
+          <Route path="/" element={<PageAccueil />} />
           <Route path="/annuaire" element={<Accueil />} />
           <Route path="/categories/:id" element={<AnnuaireCategorie />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
