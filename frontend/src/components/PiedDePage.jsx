@@ -6,7 +6,10 @@ export default function PiedDePage() {
     <footer className="mt-16 bg-primaire text-white">
       <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-3">
         <div>
-          <p className="font-titre font-bold text-xl">Adtatis</p>
+          <div className="flex items-center gap-2">
+            <img src="/logo-blanc.png" alt="" className="h-10 w-10" />
+            <p className="font-titre font-bold text-xl">Adtatis</p>
+          </div>
           <p className="mt-2 text-sm text-white/80">
             L'annuaire des cadres, artisans, commerçants et entrepreneurs de la commune.
           </p>
