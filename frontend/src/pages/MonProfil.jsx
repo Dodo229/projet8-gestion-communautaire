@@ -241,6 +241,12 @@ export default function MonProfil() {
                   {statut.texte}
                 </span>
               )}
+              <Link
+                to="/mon-compte"
+                className="inline-flex items-center gap-1 rounded-full border border-white/40 px-4 py-1.5 text-sm font-semibold transition hover:bg-white hover:text-primaire"
+              >
+                <Icone nom="bouclier" className="w-4 h-4" /> Mon compte et mes données
+              </Link>
               {profilExistant?.statut === "valide" && (
                 <Link
                   to={`/profils/${profilExistant.id}`}
