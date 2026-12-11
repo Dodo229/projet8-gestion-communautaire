@@ -28,9 +28,13 @@ export default function CarteProfil({ profil, delai = 0 }) {
       </div>
 
       <div className="relative flex-1 flex flex-col px-5 pb-5">
-        {/* Rond avec les initiales, qui chevauche le bandeau */}
-        <div className="-mt-9 w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-accent to-[#f5cf55] text-texte ring-4 ring-white shadow-lg font-titre font-bold text-2xl flex items-center justify-center transition duration-300 group-hover:rotate-6 group-hover:scale-105">
-          {initiales(profil.nom)}
+        {/* La photo de l'usager (ou ses initiales s'il n'en a pas), qui chevauche le bandeau */}
+        <div className="-mt-9 w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-accent to-[#f5cf55] text-texte ring-4 ring-white shadow-lg font-titre font-bold text-2xl flex items-center justify-center overflow-hidden transition duration-300 group-hover:rotate-6 group-hover:scale-105">
+          {profil.photo ? (
+            <img src={profil.photo} alt={profil.nom} className="w-full h-full object-cover" />
+          ) : (
+            initiales(profil.nom)
+          )}
         </div>
 
         <h3 className="mt-3 text-lg font-bold leading-tight">{profil.nom}</h3>

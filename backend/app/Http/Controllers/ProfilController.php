@@ -175,6 +175,15 @@ class ProfilController extends Controller
         }
 
         $profil = Profil::with(['user:id,name,email', 'documents'])->findOrFail($id);
+
+        // Une décision est définitive : seul un profil « en attente » peut être validé ou rejeté.
+        // (Si l'usager modifie son profil, il repasse en attente et l'admin peut de nouveau décider.)
+        if ($profil->statut !== 'en_attente') {
+            return response()->json([
+                'message' => 'Ce profil a déjà été traité. Il repassera en attente si l\'usager le modifie.',
+            ], 422);
+        }
+
         $profil->statut = 'valide';
         $profil->save();
 
@@ -207,6 +216,15 @@ class ProfilController extends Controller
         }
 
         $profil = Profil::with(['user:id,name,email', 'documents'])->findOrFail($id);
+
+        // Une décision est définitive : seul un profil « en attente » peut être validé ou rejeté.
+        // (Si l'usager modifie son profil, il repasse en attente et l'admin peut de nouveau décider.)
+        if ($profil->statut !== 'en_attente') {
+            return response()->json([
+                'message' => 'Ce profil a déjà été traité. Il repassera en attente si l\'usager le modifie.',
+            ], 422);
+        }
+
         $profil->statut = 'rejete';
         $profil->save();
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * RÔLE 4 — Jean-Pierre : recherche et consultation des profils.
@@ -29,7 +30,24 @@ class RechercheController extends Controller
                 'profils.id', 'users.name as nom', 'profils.metier', 'profils.secteur',
                 'profils.niveau_etude', 'profils.localisation', 'profils.categorie_id',
                 'categories.nom as categorie', 'profils.created_at'
+            )
+            // La photo déposée par l'usager (s'il en a une) : chemin du document de type « photo »
+            ->selectSub(
+                DB::table('documents')
+                    ->whereColumn('documents.profil_id', 'profils.id')
+                    ->where('documents.type', 'photo')
+                    ->select('chemin_fichier')
+                    ->limit(1),
+                'photo'
             );
+    }
+
+    /** Transforme le chemin de la photo en adresse complète (ou null si pas de photo). */
+    private function avecPhoto(object $profil): object
+    {
+        $profil->photo = $profil->photo ? Storage::disk('public')->url($profil->photo) : null;
+
+        return $profil;
     }
 
     /**
@@ -74,7 +92,7 @@ class RechercheController extends Controller
         }
 
         // 5. Pagination : 12 profils par page. La réponse contient data[], total, last_page...
-        return $q->paginate(12)->withQueryString();
+        return $q->paginate(12)->withQueryString()->through(fn ($p) => $this->avecPhoto($p));
     }
 
     /**
@@ -107,7 +125,7 @@ class RechercheController extends Controller
 
         abort_unless($profil, 404, 'Profil introuvable.');
 
-        return response()->json($profil);
+        return response()->json($this->avecPhoto($profil));
     }
 
     /** Neutralise les caractères spéciaux de LIKE (% et _) tapés par l'utilisateur. */

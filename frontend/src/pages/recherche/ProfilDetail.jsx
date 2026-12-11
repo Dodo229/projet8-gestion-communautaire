@@ -94,8 +94,12 @@ export default function ProfilDetail() {
         {/* ---------- Carte d'identité qui chevauche le bandeau ---------- */}
         <div className="relative -mt-24 rounded-3xl bg-white border border-contour shadow-xl p-6 md:p-8 animate-apparition">
           <div className="flex flex-col md:flex-row md:items-end gap-5">
-            <div className="-mt-20 md:-mt-24 w-32 h-32 rounded-3xl bg-gradient-to-br from-accent to-[#f5cf55] text-texte ring-8 ring-white shadow-xl font-titre font-bold text-5xl flex items-center justify-center animate-flottement-doux">
-              {initiales(profil.nom)}
+            <div className="-mt-20 md:-mt-24 w-32 h-32 rounded-3xl bg-gradient-to-br from-accent to-[#f5cf55] text-texte ring-8 ring-white shadow-xl font-titre font-bold text-5xl flex items-center justify-center overflow-hidden animate-flottement-doux">
+              {profil.photo ? (
+                <img src={profil.photo} alt={profil.nom} className="w-full h-full object-cover" />
+              ) : (
+                initiales(profil.nom)
+              )}
             </div>
             <div className="flex-1">
               <h1 className="text-3xl md:text-4xl font-bold">{profil.nom}</h1>

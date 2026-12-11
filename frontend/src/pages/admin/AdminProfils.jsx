@@ -4,7 +4,7 @@ import Icone from "../../components/Icone";
 import StatutProfilBadge from "../../components/StatutProfilBadge";
 import initiales from "../recherche/initiales";
 
-// Page /admin/profils — RÔLE 3 (Eckson) : valider ou rejeter les profils des usagers
+// Page /admin/profils — RÔLE 3 (Eckson) : valider ou rejeter les profils des usagers (une seule décision par version du profil)
 
 const ONGLETS = [
   { cle: "en_attente", libelle: "En attente", couleur: "bg-accent text-texte" },
@@ -178,25 +178,30 @@ export default function AdminProfils() {
                   ))}
                 </div>
 
-                {/* Actions */}
+                {/* Actions : on ne décide qu'une seule fois, sur un profil en attente.
+                    Si l'usager modifie son profil, il repasse en attente et revient ici. */}
                 <div className="flex gap-2 md:justify-end">
-                  {p.statut !== "valide" && (
-                    <button
-                      onClick={() => traiter(p.id, "valider")}
-                      disabled={enCours === p.id}
-                      className="flex-1 md:flex-none rounded-xl bg-primaire px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primaire-fonce hover:-translate-y-0.5 hover:shadow-lg active:scale-95 disabled:opacity-50"
-                    >
-                      ✓ Valider
-                    </button>
-                  )}
-                  {p.statut !== "rejete" && (
-                    <button
-                      onClick={() => traiter(p.id, "rejeter")}
-                      disabled={enCours === p.id}
-                      className="flex-1 md:flex-none rounded-xl border-2 border-danger/30 px-4 py-2 text-sm font-semibold text-danger transition hover:bg-danger hover:border-danger hover:text-white active:scale-95 disabled:opacity-50"
-                    >
-                      ✕ Rejeter
-                    </button>
+                  {p.statut === "en_attente" ? (
+                    <>
+                      <button
+                        onClick={() => traiter(p.id, "valider")}
+                        disabled={enCours === p.id}
+                        className="flex-1 md:flex-none rounded-xl bg-primaire px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primaire-fonce hover:-translate-y-0.5 hover:shadow-lg active:scale-95 disabled:opacity-50"
+                      >
+                        ✓ Valider
+                      </button>
+                      <button
+                        onClick={() => traiter(p.id, "rejeter")}
+                        disabled={enCours === p.id}
+                        className="flex-1 md:flex-none rounded-xl border-2 border-danger/30 px-4 py-2 text-sm font-semibold text-danger transition hover:bg-danger hover:border-danger hover:text-white active:scale-95 disabled:opacity-50"
+                      >
+                        ✕ Rejeter
+                      </button>
+                    </>
+                  ) : (
+                    <p className="text-xs text-gris md:text-right max-w-[11rem]">
+                      Décision prise. Le profil reviendra ici si l'usager le modifie.
+                    </p>
                   )}
                 </div>
               </div>
