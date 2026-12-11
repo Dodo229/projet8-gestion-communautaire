@@ -170,10 +170,42 @@ class ProfilTest extends TestCase
             return $mail->hasTo($usager->email);
         });
 
+        // L'usager modifie son profil : il repasse en attente, l'admin peut alors le rejeter.
+        $profil->refresh()->forceFill(['statut' => 'en_attente'])->save();
+
         $this->patchJson("/api/admin/profils/{$profil->id}/rejeter")
             ->assertOk()
             ->assertJsonPath('profil.statut', 'rejete');
 
         $this->assertSame(2, JournalAdmin::count());
+    }
+
+    public function test_un_profil_deja_valide_ne_peut_plus_etre_rejete(): void
+    {
+        Mail::fake();
+        $admin = $this->creerAdmin();
+        $usager = $this->creerUsager();
+        $profil = new Profil(['secteur' => 'Artisanat', 'metier' => 'Menuisier', 'niveau_etude' => 'CAP', 'localisation' => 'Calavi']);
+        $profil->forceFill(['user_id' => $usager->id, 'statut' => 'en_attente'])->save();
+        $this->actingAs($admin, 'sanctum');
+
+        $this->patchJson("/api/admin/profils/{$profil->id}/valider")->assertOk();
+        $this->patchJson("/api/admin/profils/{$profil->id}/rejeter")->assertStatus(422);
+        $this->assertSame('valide', $profil->fresh()->statut);
+    }
+
+    public function test_la_photo_deposee_apparait_dans_l_annuaire(): void
+    {
+        Storage::fake('public');
+        $usager = $this->creerUsager();
+        $profil = new Profil(['secteur' => 'Artisanat', 'metier' => 'Menuisier', 'niveau_etude' => 'CAP', 'localisation' => 'Calavi']);
+        $profil->forceFill(['user_id' => $usager->id, 'statut' => 'valide'])->save();
+        Document::create(['profil_id' => $profil->id, 'type' => 'photo', 'chemin_fichier' => "documents/{$profil->id}/moi.jpg"]);
+
+        $liste = $this->getJson('/api/profils')->assertOk();
+        $this->assertStringContainsString('moi.jpg', $liste->json('data.0.photo'));
+
+        $detail = $this->getJson("/api/profils/{$profil->id}")->assertOk();
+        $this->assertStringContainsString('moi.jpg', $detail->json('photo'));
     }
 }
